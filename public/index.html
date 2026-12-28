@@ -1,1 +1,47 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE PREDICTOR | Football Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark">CP</span><span>CORE <b>PREDICTOR</b></span></a><span class="status"><i></i> ANALYTICS ENGINE</span></header>
+<main>
+<section class="hero"><div class="eyebrow">FOOTBALL INTELLIGENCE PLATFORM</div><h1>See the game<br><em>before it happens.</em></h1><p>Blend statistical modelling with AI match analysis to explore probabilities, score forecasts and goal markets.</p></section>
+<section class="panel">
+<div class="panel-head"><div><div class="eyebrow">MATCH CENTRE</div><h2>Build a prediction</h2></div><span class="tag">BETA · 01</span></div>
+<form id="predict-form">
+<div class="teams">
+<label>HOME TEAM<input name="home" placeholder="e.g. Arsenal" required maxlength="60"></label>
+<div class="versus">VS</div>
+<label>AWAY TEAM<input name="away" placeholder="e.g. Chelsea" required maxlength="60"></label>
+</div>
+<div class="section-label">TEAM PERFORMANCE <small>Use per-match averages and points from the last 5 matches.</small></div>
+<div class="stats-grid">
+<label>Home goals scored<input name="homeScored" type="number" min="0" max="5" step=".1" value="1.8" required></label>
+<label>Home goals conceded<input name="homeConceded" type="number" min="0" max="5" step=".1" value="1.0" required></label>
+<label>Away goals scored<input name="awayScored" type="number" min="0" max="5" step=".1" value="1.4" required></label>
+<label>Away goals conceded<input name="awayConceded" type="number" min="0" max="5" step=".1" value="1.3" required></label>
+<label>Home recent form points<input name="homeForm" type="number" min="0" max="15" step="1" value="10" required><small>0–15 points</small></label>
+<label>Away recent form points<input name="awayForm" type="number" min="0" max="15" step="1" value="7" required><small>0–15 points</small></label>
+</div>
+<label class="notes-label">Additional context <span>Optional</span><textarea name="notes" rows="2" placeholder="Add verified context, if known (e.g. key player unavailable)."></textarea></label>
+<button id="submit" type="submit">GENERATE MATCH ANALYSIS <span>→</span></button>
+<p class="disclaimer">For information and research only. Predictions are estimates, not guarantees or betting advice.</p>
+</form>
+</section>
+<section id="results" class="results hidden" aria-live="polite">
+<div class="result-head"><div><div class="eyebrow">MODEL OUTPUT</div><h2>Match forecast</h2></div><span class="tag">STAT + AI</span></div>
+<div class="outcome" id="outcome"></div>
+<div class="probabilities" id="probabilities"></div>
+<div class="metrics" id="metrics"></div>
+<div class="insight"><div class="eyebrow">AI MATCH ANALYST</div><p id="insight"></p></div>
+<p class="disclaimer">Model outputs depend on the accuracy of the figures entered. No live fixtures, lineups, injuries or odds are currently connected.</p>
+</section>
+</main>
+<footer>CORE PREDICTOR <span>Independent football analysis</span></footer>
+<script src="/app.js"></script>
+</body></html>
